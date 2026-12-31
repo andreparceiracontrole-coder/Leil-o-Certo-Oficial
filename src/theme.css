@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Sora", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #eef4ff;
+  --surface: #ffffff;
+  --text: #16233f;
+  --dim: #5b6b8c;
+  --border: #d7e3f8;
+  --accent: #1d4ed8;
+  --on-accent: #ffffff;
+  --bid: #f97316;
+  --bid-dark: #ea580c;
+  --pix: #16a34a;
+  --danger: #dc2626;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes pulse-urgent {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.urgent {
+  animation: pulse-urgent 0.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .urgent { animation: none; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+/* Áreas seguras do celular (versão PWA/Vercel, sem o SDK do Muse) */
+.pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom, 0px), 1.25rem); }
+.bottom-safe-offset-4 { bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem); }
+.bottom-safe-offset-20 { bottom: calc(env(safe-area-inset-bottom, 0px) + 5rem); }
